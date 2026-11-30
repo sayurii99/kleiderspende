@@ -4,6 +4,8 @@
 
 <form (ngSubmit)="absenden()">
 
+<div class="bd-example m-3 border-3">
+
   <!-- Button für Übergabe-->
   <div class="form-check">
     <input class="form-check-input" type="radio" name="uebergabe" [value]="true" id="uebergabe1"
@@ -162,14 +164,22 @@
 
   <!-- Auswahl Krisengebiet-->
   <div class="mb-3">
-    <label for="krisengebiet-auswahl">Wählen Sie hier ein Krisengebiet aus:</label>
+    <label for="krisengebiet-auswahl" class="form-label">Wählen Sie hier ein Krisengebiet aus:</label>
     <select class="form-select" aria-label="Krisengebiet" id="krisengebiet-auswahl" [(ngModel)]="spende.krisengebiet"
-            name="krisengebiet" required>
+            name="krisengebiet" #krisengebiet="ngModel" required
+            [class.is-invalid]="(krisengebiet.invalid && (krisengebiet.dirty || krisengebiet.touched))">
       <option value="" disabled selected>Auswahl öffnen...</option>
       @for (gebiet of krisengebiete; track gebiet) {
         <option [value]="gebiet">{{ gebiet }}</option>
       }
     </select>
+    @if (krisengebiet.invalid && (krisengebiet.dirty || krisengebiet.touched)) {
+      <div class="invalid-feedback" id="krisengebiet-fehler">
+        @if (krisengebiet.hasError("required")) {
+          <div> Bitte wählen Sie mindestens ein Krisengebiet aus.</div>
+        }
+      </div>
+    }
   </div>
 
   <!-- Mehrfachauswahl der Kleiderart -->
@@ -190,6 +200,7 @@
   <!-- Button für absenden-->
   <button type="submit" class="btn btn-primary">Formular absenden</button>
 
+</div>
 
 </form>
 
