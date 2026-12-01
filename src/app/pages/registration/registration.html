@@ -195,6 +195,12 @@
         </label>
       </div>
     }
+    <!-- Prüfung Feld touched? Liste leer? dann Fehlermeldung-->
+    @if (kleiderartTouched && spende.kleiderart.length === 0) {
+      <div class="invalid-feedback d-block" id="kleiderart-fehler">
+        <div>Bitte wählen Sie mindestens eine Kleiderart aus.</div>
+      </div>
+    }
   </div>
 
   <!-- Button für absenden-->
