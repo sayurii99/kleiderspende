@@ -2,7 +2,7 @@
 
 <p>{{ spende | json }}</p>
 
-<form (ngSubmit)="absenden()">
+<form (ngSubmit)="absenden()" #spendeForm="ngForm">
 
 <div class="bd-example m-3 border-3">
 
@@ -203,9 +203,10 @@
     }
   </div>
 
-  <!-- Button für absenden-->
-  <button type="submit" class="btn btn-primary">Formular absenden</button>
-
+  <!-- Button fürs Absenden-->
+  <button type="submit" class="btn btn-primary"
+          [disabled]="spendeForm.invalid || spende.kleiderart.length === 0">Formular abschicken
+  </button>
 </div>
 
 </form>
