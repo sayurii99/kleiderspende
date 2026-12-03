@@ -207,6 +207,13 @@
   <button type="submit" class="btn btn-primary"
           [disabled]="spendeForm.invalid || spende.kleiderart.length === 0">Formular abschicken
   </button>
+
+  <!-- Fehlermeldung, wenn Formular unvollständig ist-->
+  @if ((spendeForm.dirty) && (spendeForm.invalid || spende.kleiderart.length === 0)) {
+    <div class="text-danger">Es sind noch nicht alle Felder ausgefüllt.</div>
+  }
+
+
 </div>
 
 </form>
