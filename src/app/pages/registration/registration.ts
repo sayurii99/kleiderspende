@@ -1,7 +1,9 @@
-import {Component, signal} from '@angular/core';
+import {Component, signal, inject} from '@angular/core';
 import {Spende} from '../../models/spende';
 import {FormsModule} from '@angular/forms';
 import {JsonPipe} from '@angular/common'; //Textfelder testen
+import {SpendeSpeicher} from '../../service/spende-speicher';
+
 
 @Component({
   imports: [FormsModule, JsonPipe],
@@ -15,7 +17,7 @@ export class Registration {
   krisengebiete = ["Ukraine", "Nahost", "Sudan", "Myanmar"];
   kleiderarten = ["Hüte", "Oberteile", "Hosen", "Socken", "Schuhe", "sonstiges Zubehör"];
   kleiderartTouched = false;
-
+  speicher = inject(SpendeSpeicher);
 
   //Ankreuzfelder Wertübergabe
 
@@ -34,6 +36,8 @@ export class Registration {
   //Formular absenden
   absenden() {
     console.log(this.spende);
+    this.speicher.abgeschickteSpende = this.spende;
+    console.log(this.speicher.abgeschickteSpende);
   }
 
   protected readonly length = length;
