@@ -1,1 +1,32 @@
-<p>confirmation works!</p>
+<div class=" px-4 pt-5 my-5 text-center border-bottom alert alert-success" role="alert">
+  <img class="img-fluid" src="/Kleiderliga_logo.png" alt="Kleiderliga" width="175" height="24" loading="lazy">
+
+  <h4 class="alert-heading">Vielen Dank für Ihre Spende.</h4>
+  <hr>
+  <p>Hier finden Sie eine Zusammenfassung Ihrer Angaben:</p>
+
+
+  @if (speicher.abgeschickteSpende; as spende) {
+    @if (spende.uebergabe == false) {
+      <div class="spende-zusammenfassung">
+        <p>Vorname: {{ spende.vorname }}</p>
+        <p>Nachname: {{ spende.nachname }}</p>
+        <p>Strasse: {{ spende.strasse }}</p>
+        <p>Hausnummer: {{ spende.hausNr }}</p>
+        <p>Postleitzahl: {{ spende.plz }}</p>
+        <p>Ort: {{ spende.ort }}</p>
+        <p>E-Mail-Adresse: {{ spende.email }}</p>
+      </div>
+    }
+    <div class="spende-zusammenfassung">
+      <p>Krisengebiet: {{ spende.krisengebiet }}</p>
+      <p>Kleiderart(en): {{ spende.kleiderart }}</p>
+      <p>Vielen Dank für Ihre Spende.</p>
+    </div>
+
+  }
+  @else {
+    <p>Noch keine abgeschickte Spende vorhanden.</p>
+    <!-- To-Do: Button einfügen "zur Startseite zurückkehren" "Spende registrieren"-->
+  }
+    </div>
