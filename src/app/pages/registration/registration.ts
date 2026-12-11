@@ -3,6 +3,7 @@ import {Spende} from '../../models/spende';
 import {FormsModule} from '@angular/forms';
 import {JsonPipe} from '@angular/common'; //Textfelder testen
 import {SpendeSpeicher} from '../../service/spende-speicher';
+import {Router} from '@angular/router';
 
 
 @Component({
@@ -18,6 +19,7 @@ export class Registration {
   kleiderarten = ["Hüte", "Oberteile", "Hosen", "Socken", "Schuhe", "sonstiges Zubehör"];
   kleiderartTouched = false;
   speicher = inject(SpendeSpeicher);
+  router = inject(Router);
 
   //Ankreuzfelder Wertübergabe
 
@@ -37,6 +39,7 @@ export class Registration {
   absenden() {
     console.log(this.spende);
     this.speicher.abgeschickteSpende = this.spende;
+    this.router.navigate(["/confirmation"]);
     console.log(this.speicher.abgeschickteSpende);
   }
 
