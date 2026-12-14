@@ -4,7 +4,7 @@ import {FormsModule} from '@angular/forms';
 import {JsonPipe} from '@angular/common'; //Textfelder testen
 import {SpendeSpeicher} from '../../service/spende-speicher';
 import {Router} from '@angular/router';
-
+import {DatePipe} from '@angular/common';
 
 @Component({
   imports: [FormsModule, JsonPipe],
@@ -39,8 +39,10 @@ export class Registration {
   absenden() {
     console.log(this.spende);
     this.speicher.abgeschickteSpende = this.spende;
+    this.speicher.uebermittlungszeitpunkt = new Date();
     this.router.navigate(["/confirmation"]);
     console.log(this.speicher.abgeschickteSpende);
+
   }
 
   protected readonly length = length;
